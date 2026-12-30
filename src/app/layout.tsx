@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Tickets Claro — SATEC / DTCEA-CT',
+  title: 'Tickets Claro — SATEC / CINDACTA II',
   description: 'Monitoramento e rastreabilidade de bilhetes Claro em tempo real.',
 };
 
