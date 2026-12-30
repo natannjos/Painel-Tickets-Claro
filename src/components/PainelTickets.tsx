@@ -196,7 +196,7 @@ export default function PainelTickets() {
             Tickets Claro — SATEC
           </h1>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            Rastreabilidade e linha do tempo diretamente do PostgreSQL
+            Monitoramento e rastreabilidade de bilhetes Claro em tempo real
           </p>
         </div>
 
