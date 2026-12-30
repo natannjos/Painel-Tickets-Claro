@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Variáveis base — Tema Claro (padrão limpo) */
+:root {
+  --bg-page: #ffffff;
+  --text-page: #18181b;
+  --fc-border: #e4e4e7;
+  --fc-neutral: #f4f4f5;
+  --fc-today: rgba(59, 130, 246, 0.08);
+  --fc-btn-bg: #ffffff;
+  --fc-btn-border: #e4e4e7;
+  --fc-btn-hover: #f4f4f5;
+  --fc-btn-text: #27272a;
+  --fc-event-bg: #ffffff;
+  --fc-event-border: #e4e4e7;
+  --fc-event-text: #27272a;
+  --fc-muted: #52525b;
+}
+
+/* Tema Escuro */
+.dark {
+  --bg-page: #09090b;
+  --text-page: #f4f4f5;
+  --fc-border: #27272a;
+  --fc-neutral: #18181b;
+  --fc-today: rgba(59, 130, 246, 0.14);
+  --fc-btn-bg: #18181b;
+  --fc-btn-border: #3f3f46;
+  --fc-btn-hover: #27272a;
+  --fc-btn-text: #f4f4f5;
+  --fc-event-bg: #18181b;
+  --fc-event-border: #3f3f46;
+  --fc-event-text: #e4e4e7;
+  --fc-muted: #a1a1aa;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-page);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+/* Estilo minimalista do FullCalendar (inspirado no NocoDB) */
+.fc {
+  --fc-border-color: var(--fc-border);
+  --fc-page-bg-color: transparent;
+  --fc-neutral-bg-color: var(--fc-neutral);
+  --fc-today-bg-color: var(--fc-today);
+  --fc-button-bg-color: var(--fc-btn-bg);
+  --fc-button-border-color: var(--fc-btn-border);
+  --fc-button-hover-bg-color: var(--fc-btn-hover);
+  --fc-button-active-bg-color: #2563eb;
+  --fc-button-text-color: var(--fc-btn-text);
+  font-size: 0.9rem; /* aumentado de 0.8125rem */
+}
+
+.fc .fc-col-header-cell-cushion,
+.fc .fc-daygrid-day-number {
+  color: var(--fc-muted);
+  font-weight: 500;
+}
+
+.fc .fc-toolbar-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-page);
+  text-transform: capitalize;
+}
+
+/* Barras finas e discretas com borda lateral colorida */
+.fc-daygrid-event {
+  background-color: var(--fc-event-bg) !important;
+  border: 1px solid var(--fc-event-border) !important;
+  border-left-width: 3px !important;
+  border-radius: 5px !important;
+  padding: 2px 7px !important;
+  margin-bottom: 3px !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    box-shadow 0.12s ease,
+    border-color 0.12s ease;
+}
+/* Destaca TODOS os segmentos do ticket quando o mouse passa em qualquer semana */
+.fc-daygrid-event.ticket-hovered {
+  background-color: rgba(37, 99, 235, 0.12) !important;
+  border-color: #3b82f6 !important;
+  box-shadow:
+    0 0 0 1px rgba(59, 130, 246, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.08) !important;
+  z-index: 10 !important;
+}
+.dark .fc-daygrid-event.ticket-hovered {
+  background-color: rgba(59, 130, 246, 0.22) !important;
+  border-color: #60a5fa !important;
+}
+
+.fc-event-title,
+.fc-event-time {
+  color: var(--fc-event-text) !important;
+  font-weight: 500;
+  font-size: 0.85rem !important; /* letra maior nas barras */
+}
+.fc-daygrid-event:hover {
+  filter: brightness(0.97);
+}
+
+.fc-event-title,
+.fc-event-time {
+  color: var(--fc-event-text) !important;
+  font-weight: 500;
+}
+/* Corrige o fundo transparente do popover ("mais +X") no FullCalendar */
+.fc .fc-popover {
+  background-color: var(--fc-event-bg) !important;
+  border: 1px solid var(--fc-border) !important;
+  border-radius: 8px !important;
+  box-shadow:
+    0 10px 25px -5px rgba(0, 0, 0, 0.15),
+    0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+  z-index: 40 !important;
+}
+
+.fc .fc-popover-header {
+  background-color: var(--fc-neutral) !important;
+  color: var(--text-page) !important;
+  border-bottom: 1px solid var(--fc-border) !important;
+  border-top-left-radius: 7px !important;
+  border-top-right-radius: 7px !important;
+  font-weight: 600;
+  padding: 6px 10px !important;
+}
+
+.fc .fc-popover-body {
+  background-color: var(--fc-event-bg) !important;
+  padding: 6px !important;
+}
+
+.fc .fc-popover-close {
+  color: var(--fc-muted) !important;
+  opacity: 0.8;
+}
+
+.fc .fc-popover-close:hover {
+  opacity: 1;
+}
